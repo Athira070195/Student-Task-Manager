@@ -6,6 +6,7 @@ function Adddetails() {
     const [taskname, settask] = useState("")
     const [taskdescribe, settaskdescribe] = useState("")
     const [status, setStatus] = useState("Pending")
+    const [image,setImage]=useState("")
     const [arr, setarr] = useState([])
     const [taskcount, settaskCount] = useState(0)
     const [completedtask, setcompletedtask] = useState(0)
@@ -22,7 +23,8 @@ function Adddetails() {
 
             taskname: taskname,
             taskdescribe: taskdescribe,
-            status: status
+            status: status,
+            image:image
         }
         setarr([...arr, addtasks])
         settask("")
@@ -95,6 +97,8 @@ function Adddetails() {
 
 
                 <textarea id="text" value={taskdescribe} onChange={(e) => { settaskdescribe(e.target.value) }} />
+                <img src="" alt=""></img>
+                <
             </div><br />
 
 

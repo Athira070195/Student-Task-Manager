@@ -1,111 +1,176 @@
-:root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+  /* Stitch Dark Theme Tokens */
+  --header-bg: #0C0E16;
+  --header-border: rgba(67, 70, 85, 0.65);
+  --on-header: #E1E2ED;
+  --header-muted: #C3C6D7;
+  --header-pill-bg: rgba(180, 197, 255, 0.1);
+  --header-pill-border: rgba(180, 197, 255, 0.18);
+  --header-logo-bg: #2563EB;
+  --header-logo-fg: #EEEFFF;
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  --status-completed: #4ADE80;
+  --status-completed-bg: rgba(21, 128, 61, 0.24);
+  --status-pending: #FBBF24;
+  --status-pending-bg: rgba(180, 83, 9, 0.24);
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+  --accent-tint-bg: #33467E;
+  --on-accent-tint: #B4C5FF;
+  --accent-tint-hover: #3E5496;
+
+  --primary: #B4C5FF;
+  --primary-btn-bg: #2563EB;
+  --primary-btn-hover: #3B82F6;
+  --on-primary-btn: #EEEFFF;
+
+  --error: #FFB4AB;
+  --error-container: #93000A;
+  --on-error-container: #FFDAD6;
+
+  --surface-bg: #11131B;
+  --surface-card: #1D1F27;
+  --surface-card-low: #191B23;
+  --surface-card-high: #282A32;
+  --surface-input: #11131B;
+  --on-surface: #E1E2ED;
+  --on-surface-variant: #C3C6D7;
+  --outline: #8D90A0;
+  --outline-variant: #434655;
+  --card-border: rgba(67, 70, 85, 0.7);
+  --divider: rgba(67, 70, 85, 0.55);
+
+  --focus-ring: rgba(180, 197, 255, 0.25);
+  --dropzone-hover-bg: rgba(51, 70, 126, 0.28);
+
+  --shadow-sm: 0 2px 6px 0 rgba(0, 0, 0, 0.32);
+  --shadow-md: 0 8px 18px -2px rgba(0, 0, 0, 0.45), 0 4px 8px -2px rgba(0, 0, 0, 0.35);
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-default: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Spacing */
+  --gutter-xs: 4px;
+  --gutter-sm: 8px;
+  --gutter-md: 16px;
+  --gutter-lg: 24px;
+  --gutter-xl: 32px;
+
+  /* Typography */
+  --font-display: 'Wix Madefor Display', system-ui, -apple-system, sans-serif;
+  --font-body: 'Radio Canada Big', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Red Hat Mono', ui-monospace, Consolas, monospace;
+
+  /* Motion */
+  --duration-state: 150ms;
+  --ease-state: ease-out;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
+[data-theme='light'] {
+  color-scheme: light;
 
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+  /* Stitch Light Theme Tokens */
+  --header-bg: #1E2952;
+  --header-border: transparent;
+  --on-header: #FFFFFF;
+  --header-muted: #C7D2FE;
+  --header-pill-bg: rgba(255, 255, 255, 0.1);
+  --header-pill-border: rgba(255, 255, 255, 0.15);
+  --header-logo-bg: #2563EB;
+  --header-logo-fg: #FFFFFF;
+
+  --status-completed: #15803D;
+  --status-completed-bg: #DCFCE7;
+  --status-pending: #B45309;
+  --status-pending-bg: #FEF3C7;
+
+  --accent-tint-bg: #EDE9FE;
+  --on-accent-tint: #3730A3;
+  --accent-tint-hover: #DDD6FE;
+
+  --primary: #004AC6;
+  --primary-btn-bg: #004AC6;
+  --primary-btn-hover: #2563EB;
+  --on-primary-btn: #FFFFFF;
+
+  --error: #BA1A1A;
+  --error-container: #FFDAD6;
+  --on-error-container: #93000A;
+
+  --surface-bg: #FAF8FF;
+  --surface-card: #FFFFFF;
+  --surface-card-low: #F3F3FE;
+  --surface-card-high: #E7E7F3;
+  --surface-input: #FFFFFF;
+  --on-surface: #191B23;
+  --on-surface-variant: #434655;
+  --outline: #737686;
+  --outline-variant: #C3C6D7;
+  --card-border: rgba(195, 198, 215, 0.6);
+  --divider: rgba(195, 198, 215, 0.4);
+
+  --focus-ring: rgba(0, 74, 198, 0.2);
+  --dropzone-hover-bg: rgba(237, 233, 254, 0.4);
+
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
 }
 
-body {
-  margin: 0;
-}
-
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
 }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
+body {
+  background-color: var(--surface-bg);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 20px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color var(--duration-state) var(--ease-state),
+    color var(--duration-state) var(--ease-state);
 }
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
+
+h1,
+h2,
+h3,
 p {
   margin: 0;
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+button,
+input,
+textarea {
+  font: inherit;
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }

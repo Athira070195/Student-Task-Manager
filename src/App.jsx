@@ -1,23 +1,40 @@
-import React from 'react'
-import { useState} from 'react'
-import Navbar from './Navbar'
-import MyContext from './MyContext'
-import Adddetails from './Adddetails'
+import React, { useEffect, useState } from 'react';
+import Navbar from './Navbar';
+import MyContext from './MyContext';
+import Adddetails from './Adddetails';
+import { loadThemeFromStorage, saveThemeToStorage } from './utils/storage';
+
 function App() {
-  const[color,setColor]=useState("#F5F3FF")
+  const [theme, setTheme] = useState(() => loadThemeFromStorage());
+  const [color, setColor] = useState(() =>
+    loadThemeFromStorage() === 'dark' ? '#11131B' : '#FAF8FF',
+  );
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    saveThemeToStorage(theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prev) => {
+      const next = prev === 'dark' ? 'light' : 'dark';
+      setColor(next === 'dark' ? '#11131B' : '#FAF8FF');
+      return next;
+    });
+  };
+
   return (
-    <div>
-      <MyContext.Provider value={{color,setColor}}>
-              <div style={{backgroundColor:color,height:"100vh"}} className="color">
-
-      <Navbar/>
-      <Adddetails/>
+    <MyContext.Provider value={{ color, setColor, theme, toggleTheme }}>
+      <div
+        data-theme={theme}
+        style={{ backgroundColor: color }}
+        className="app-shell"
+      >
+        <Navbar />
+        <Adddetails />
       </div>
-      </MyContext.Provider>
-    </div>
-
-  
-  )
+    </MyContext.Provider>
+  );
 }
 
-export default App
+export default App;
